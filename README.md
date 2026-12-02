@@ -8,8 +8,7 @@ Program ini mengelompokkan UMKM ke dalam segmen berdasarkan karakteristik usahan
 
 ## Tampilan Aplikasi
 
-https://segmentasi-umkm-kecamatan-sampang-kykcaejgbqrwvfuaj8cwu6.streamlit.app/
-
+https://segmentasi-umkm-kecamatan-sampang.streamlit.app/
 ---
 
 ## Ringkasan
