@@ -6,6 +6,14 @@ Program ini mengelompokkan UMKM ke dalam segmen berdasarkan karakteristik usahan
 
 ---
 
+## Tampilan Aplikasi
+
+![Hasil clustering](assets/hasil-clustering.png)
+
+![Visualisasi evaluasi](assets/visualisasi-evaluasi.png)
+
+---
+
 ## Ringkasan
 
 | | |
@@ -41,8 +49,6 @@ Prototipe aplikasi mengintegrasikan seluruh tahapan penelitian:
 - Clustering dengan **seleksi fitur Top-N** (N = 8 sampai 3).
 - Perbandingan hasil seluruh skenario dalam tabel dan grafik.
 - **Prediksi cluster untuk UMKM baru** berdasarkan jumlah tenaga kerja, kapasitas produksi, omzet, dan aset, lengkap dengan jarak ke medoid, deskripsi kategori cluster, dan karakteristik rata-rata cluster.
-
-> Catatan: aplikasi ini masih berupa prototipe analisis. Belum ada manajemen pengguna, integrasi database instansi, validasi hasil oleh pakar, maupun pembaruan data otomatis.
 
 ---
 
@@ -175,20 +181,17 @@ Gambaran tiap segmen dan arah pembinaan yang direkomendasikan:
 
 ## Struktur Repository
 
-> Sesuaikan dengan isi repository kamu.
-
 ```
-.
-Segmentasi-umkm-sampang/
+segmentasi-umkm-sampang/
 │
 ├── app/
-│   └── [file aplikasi Streamlit]
+│   └── streamlit_clustering_complete.py   # Aplikasi Streamlit
 │
 ├── notebooks/
-│   └── [file notebook penelitian]
+│   └── [nama-file-notebook].ipynb         # Notebook penelitian
 │
 ├── data/
-│   └── [dataset yang aman dipublikasikan]
+│   └── [nama-file-dataset].csv            # Contoh dataset tanpa identitas
 │
 ├── assets/
 │   ├── hasil-clustering.png
@@ -201,28 +204,63 @@ Segmentasi-umkm-sampang/
 
 ---
 
-## Instalasi dan Penggunaan
+## Cara Menjalankan
 
-1. Clone Repository
+**Prasyarat:** Python 3.10 atau lebih baru dan Git sudah terpasang.
 
+### 1. Clone repository
+
+```bash
 git clone https://github.com/USERNAME/segmentasi-umkm-sampang.git
+```
+
+### 2. Masuk ke folder proyek
+
+```bash
 cd segmentasi-umkm-sampang
+```
 
-2. Membuat Virtual Environment
+### 3. (Opsional, disarankan) Buat virtual environment
 
-python -m venv .venv
+```bash
+python -m venv venv
+```
 
-3. Instalasi Dependencies
+Aktifkan:
 
+```bash
+# Windows
+venv\Scripts\activate
+
+# macOS / Linux
+source venv/bin/activate
+```
+
+### 4. Instal library
+
+```bash
 pip install -r requirements.txt
+```
 
-4. Menjalankan Notebook
+### 5. Jalankan aplikasi Streamlit
 
-Buka notebook penelitian menggunakan Google Colab, Jupyter Notebook, atau Visual Studio Code untuk melihat tahapan preprocessing, seleksi fitur Entropy, clustering, dan evaluasi hasil.
+```bash
+streamlit run app/streamlit_clustering_complete.py
+```
 
-5. Menjalankan Aplikasi
+Setelah berjalan, buka alamat yang muncul di terminal (biasanya `http://localhost:8501`). Unggah dataset UMKM (Excel atau CSV) melalui sidebar, lalu ikuti tahapan yang ditampilkan: pratinjau data, evaluasi baseline, bobot Entropy, clustering berbobot, seleksi fitur Top-N, perbandingan hasil, dan prediksi cluster UMKM baru.
 
-streamlit run streamlit_clustering_complete.py
+### 6. Jalankan notebook penelitian
+
+Notebook di folder `notebooks/` dapat dibuka dengan **Jupyter Notebook** atau **Google Colab** untuk melihat tahapan preprocessing, perhitungan Entropy, proses clustering, dan evaluasi hasil penelitian.
+
+- **Jupyter Notebook:** jalankan `jupyter notebook` lalu buka file `.ipynb` di folder `notebooks/`.
+- **Google Colab:** unggah file `.ipynb` ke Colab, lalu unggah juga dataset yang akan dipakai.
+
+### Format Dataset
+
+Dataset memuat kolom identitas UMKM (hanya sebagai penanda, tidak dipakai untuk clustering) dan 8 variabel berikut: omzet per tahun, aset, jumlah tenaga kerja, kapasitas produksi per tahun, NIB/SKU, media sosial, marketplace, dan kepemilikan lahan.
+
 ---
 
 ## Catatan tentang Data
