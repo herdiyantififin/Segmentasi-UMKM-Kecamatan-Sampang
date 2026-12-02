@@ -8,9 +8,7 @@ Program ini mengelompokkan UMKM ke dalam segmen berdasarkan karakteristik usahan
 
 ## Tampilan Aplikasi
 
-![Hasil clustering](assets/hasil-clustering.png)
-
-![Visualisasi evaluasi](assets/visualisasi-evaluasi.png)
+https://segmentasi-umkm-kecamatan-sampang-kykcaejgbqrwvfuaj8cwu6.streamlit.app/
 
 ---
 
